@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>bbc eats</title>
+  <style>
+    :root { --red:#e23744; --cream:#fff5f6; --muted:#696969; }
+    * { box-sizing:border-box }
+    html { scroll-behavior:smooth }
+    body { margin:0; font-family:Arial,Helvetica,sans-serif; color:#1c1c1c; background:#fff }
+    a { color:inherit }
+
+    .hero { height:735px; min-height:620px; position:relative; overflow:hidden; background:#111; color:#fff }
+    .hero-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.88 }
+    .hero:after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,.18)) }
+    .hero-copy { position:absolute; z-index:2; left:50%; top:55%; transform:translate(-50%,-50%); width:min(820px,calc(100% - 48px)); text-align:center }
+    .brand { position:absolute; z-index:4; left:40px; top:34px; margin:0; font-size:44px; line-height:1; letter-spacing:-3px; font-weight:900 }
+    .brand-white { color:#fff }
+    .brand-red { color:#e23744; -webkit-text-stroke:0; paint-order:stroke fill; text-shadow:none }
+    .hero h1 { margin:6px 0 0; font-family:Arial,Helvetica,sans-serif; font-size:52px; line-height:1.08; letter-spacing:-3px; font-weight:800 }
+    .hero-sub { margin:22px 0 24px; font-size:20px; line-height:1.25; font-weight:700 }
+    .stores { display:flex; justify-content:center }
+    .play-badge { width:174px; height:60px; object-fit:contain }
+    .scroll { position:absolute; z-index:2; bottom:46px; left:50%; transform:translateX(-50); font-weight:700 }
+
+    .better { background:#fff; border-radius:32px 32px 0 0; margin-top:-32px; position:relative; z-index:3; text-align:center }
+    .better-inner { max-width:1180px; margin:auto; min-height:570px; padding:112px 24px 72px; display:flex; flex-direction:column; align-items:center; justify-content:center }
+    .better h2 { margin:0; max-width:780px; font-size:54px; line-height:1.05; letter-spacing:-3px; font-weight:500; color:var(--red) }
+    .better h2 span { color:var(--red) }
+    .better-copy { max-width:720px; margin:24px auto 54px; color:#777; font-size:19px; line-height:1.55 }
+    .stats { width:min(900px,100%); display:grid; grid-template-columns:repeat(3,1fr); }
+    .stat { padding:8px 32px; border-right:1px solid #ddd }
+    .stat:last-child { border-right:0 }
+    .stat strong { display:block; color:var(--red); font-size:42px; line-height:1.1; }
+    .stat span { display:block; margin-top:8px; color:#777; font-size:16px }
+
+    .bottom-foods { min-height:520px; background:#fff8f1; position:relative; overflow:hidden }
+    .bottom-foods .dish { position:absolute; width:300px; height:300px; object-fit:cover; border-radius:22px; box-shadow:0 18px 38px rgba(70,40,20,.12); animation:floatFood 6s ease-in-out infinite }
+    .bottom-foods .dish:nth-child(1) { left:8%; top:80px }
+    .bottom-foods .dish:nth-child(2) { left:40%; top:110px; width:330px;height:330px;animation-delay:-2s }
+    .bottom-foods .dish:nth-child(3) { right:8%; top:70px;animation-delay:-4s }
+    @keyframes floatFood { 0%,100% { transform:translateY(0) rotate(-3deg) } 50% { transform:translateY(-18px) rotate(3deg) } }
+
+    .ecosystem { max-width:1180px; margin:auto; padding:28px 24px 86px }
+    .ecosystem h2 { margin:0 0 32px; text-align:center; color:var(--red); font-size:44px; letter-spacing:-2px; font-weight:500 }
+    .eco-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px }
+    .eco { min-height:260px; border:1px solid #eee; border-radius:20px; padding:30px 26px; background:#fff }
+    .eco-mark { width:58px; height:58px; border-radius:17px; background:var(--red); color:#fff; display:grid; place-items:center; font-size:25px; font-weight:900 }
+    .eco h3 { margin:22px 0 10px; font-size:24px }
+    .eco p { min-height:58px; margin:0 0 18px; color:#777; line-height:1.45 }
+    .eco a { color:var(--red); text-decoration:none; font-weight:800 }
+
+    .download-wrap { background:#fff; border-top:1px solid #fafafa; }
+    .download { max-width:1488px; min-height:430px; margin:30px auto 80px; border-radius:42px; box-shadow:0 8px 30px rgba(28,28,28,.12); display:flex; align-items:center; justify-content:center; overflow:hidden }
+    .download-visual { display:none }
+    .qr { display:none }
+    .download-copy { max-width:510px }
+    .download-copy h2 { margin:0 0 12px; font-size:42px; letter-spacing:-2px; font-weight:500 }
+    .download-copy p { color:#777; font-size:20px; line-height:1.45 }
+    .download-copy img { width:180px; margin-top:14px }
+
+    footer { background:#f7f7f7; padding:64px 24px 24px }
+    .footer-inner { max-width:1180px; margin:auto }
+    .footer-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:34px }
+    .footer-brand { font-size:34px; letter-spacing:-2px; font-weight:900 }
+    .footer-brand .white { color:#111 }
+    .footer-brand .red { color:var(--red); margin-left:6px }
+    .copyright { margin-top:38px; border-top:1px solid #ddd; padding-top:18px; color:#777; font-size:13px }
+
+    @media(max-width:800px) {
+      .hero { height:620px }
+      .brand { left:18px; top:24px; font-size:34px }
+      .hero h1 { font-size:43px; letter-spacing:-3px }
+      .hero-sub { font-size:16px }
+      .brand { font-size:46px }
+      .better-inner { min-height:520px; padding:78px 20px }
+      .better h2 { font-size:38px }
+      .better-copy { font-size:16px }
+      .stats { grid-template-columns:1fr; gap:20px }
+      .stat { border-right:0 }
+      .feature-grid,.eco-grid { grid-template-columns:repeat(2,1fr) }
+      .eco { min-height:250px }
+      .download { margin:20px 12px 50px; min-height:520px; flex-direction:column; text-align:center; border-radius:28px }
+      .download-visual { width:220px;height:220px }
+      .download-copy { max-width:310px }
+      .download-copy h2 { font-size:34px }
+      .footer-grid { grid-template-columns:1fr 1fr }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <video class="hero-video" autoplay muted loop playsinline poster="./Zomato_files/52c985ee025e442b74fb4c91cbe20ced1743099385.png">
+      <source src="./Zomato_files/hero.mp4" type="video/mp4">
+    </video>
+    <div class="brand"><span class="brand-white">bbc</span> <span class="brand-red">eats</span></div>
+    <div class="hero-copy">
+      <h1>India’s #1<br>food delivery app</h1>
+      <p class="hero-sub">Experience fast & easy online ordering<br>on the bbc eats app</p>
+      <div class="stores"><img class="play-badge" src="./Zomato_files/google-play.png" alt="Get it on Google Play"></div>
+    </div>
+    <div class="scroll">Scroll down&nbsp;&nbsp;⌄</div>
+  </header>
+
+  <main>
+    <section class="better">
+      <div class="better-inner">
+        <h2>Better food for more people</h2>
+        <p class="better-copy">For over a decade, we’ve enabled our customers to discover new tastes, delivered right to their doorstep.</p>
+        <div class="stats">
+          <div class="stat"><strong>3,00,000+</strong><span>restaurants</span></div>
+          <div class="stat"><strong>800+</strong><span>cities</span></div>
+          <div class="stat"><strong>Coming soon</strong><span>exciting updates</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom-foods">
+      <img class="dish" src="./Zomato_files/food-plate-1.jpg" alt="Fresh food">
+      <img class="dish" src="./Zomato_files/food-plate-2.jpg" alt="Pizza">
+      <img class="dish" src="./Zomato_files/food-plate-3.jpg" alt="Burger">
+    </section>
+
+    <section class="download-wrap">
+      <div class="download">
+        <div class="download-copy">
+          <h2>Download the app now!</h2>
+          <p>Experience seamless online ordering<br>only on the bbc eats app</p>
+          <img src="./Zomato_files/google-play.png" alt="Get it on Google Play">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top"><div class="footer-brand"><span class="white">bbc</span><span class="red">eats</span></div></div>
+      <div class="copyright">BBC GLOBAL PVT LTD</div>
+    </div>
+  </footer>
+</body>
+</html>
